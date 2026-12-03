@@ -16,7 +16,7 @@ public class StudentServlet extends HttpServlet {
     {
 
         if(request.getContentLength() <=0){
-            response.sendError(HttpServletResponse.SC_BAD_REQUEST);
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Json response is missing");
         }
         Student student = objectMapper.readValue(request.getInputStream(), Student.class);
         student.setId(101);

@@ -37,6 +37,7 @@ public class LoginServlet extends HttpServlet {
             session.setAttribute("username", username);
             session.setAttribute("studentId", 101);
             session.setAttribute("role", "STUDENT");
+            session.setAttribute("password", password);
 
             // 5. Configure session timeout
             session.setMaxInactiveInterval(900);

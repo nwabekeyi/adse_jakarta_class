@@ -1,6 +1,7 @@
 
 package org.example;
 
+import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -40,30 +41,17 @@ public class DashboardServlet extends HttpServlet {
         String role =
                 (String) session.getAttribute("role");
 
-        // Prepare HTTP response
-        response.setContentType("text/html;charset=UTF-8");
 
-        // Display information
-        response.getWriter().println("<h1>Student Dashboard</h1>");
+        //set values in request
+        request.setAttribute("username", username);
+        request.setAttribute("studentId", studentId);
+        request.setAttribute("role", role);
 
-        response.getWriter().println(
-                "<h2>Welcome, " + username + "</h2>"
-        );
 
-        response.getWriter().println(
-                "<p>Student ID: " + studentId + "</p>"
-        );
+        //dispatch to dashboard jsp
+        RequestDispatcher dispatcher = request.getRequestDispatcher("WEB-INF/views/dashboard.jsp");
 
-        response.getWriter().println(
-                "<p>Role: " + role + "</p>"
-        );
+        dispatcher.forward(request, response);
 
-        response.getWriter().println(
-                "<a href='profile'>View Profile</a><br>"
-        );
-
-        response.getWriter().println(
-                "<a href='logout'>Logout</a>"
-        );
     }
 }
